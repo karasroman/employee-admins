@@ -35,7 +35,7 @@ export default function App() {
   const changeLanguage = (lng:string) => {  i18n.changeLanguage(lng);  };
 
   return (
-    <Router>
+    <Router  basename="/employee-admins">
       <div className="min-h-screen bg-slate-50 text-slate-900 antialiased">
          <LoadingOverlay isVisible={isSaving} />
         {/* Barrierefreie Navigation */}
