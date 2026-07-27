@@ -1,31 +1,32 @@
-# 🏢 Demo Mitarbeiterverwaltung v2.0 (TypeScript Edition)
+# 🏢 Demo Employee Management v2.0 (TypeScript Edition)
 
-Eine moderne, dynamische und barrierefreie Single-Page-Applikation zur internen Mitarbeiterverwaltung im mittelständischen Unternehmen. Diese Software ersetzt das veraltete Altsystem vollständig und wurde nach modernen Software-Standards mit **React**, **TypeScript**, **Tailwind CSS (v4)** und **Axios** realisiert.
-
----
-
-## ✨ Features (Funktionen)
-
-*   **100% Typsicherheit:** Vollständige Abdeckung aller Datenstrukturen mit TypeScript zur Vermeidung von Laufzeitfehlern bei Datentransfers.
-*   **Architektur nach Clean Code (Custom Hook):** Die gesamte Filter-, Sortier- und Paginierungslogik wurde vollständig aus der UI extrahiert und in einen zentralen, wiederverwendbaren Custom React Hook (`useEmployeeFilterAndSort.ts`) ausgelagert.
-*   **Duale Tabellen-Architektur (Umschaltbar):** Das System bietet im Dashboard eine Echtzeit-Umschaltung zwischen zwei völlig unterschiedlichen Tabellen-Engines:
-    1.  *Eigenbau-Tabelle (Custom):* Eine maßgeschneiderte, schlanke React-Tabelle mit clientseitiger Sortierung über JavaScript und separater Paginierungskomponente.
-    2.  *DataTables.net-Tabelle:* Integration der bewährten Industriebibliothek über den offiziellen React-Wrapper für performantes DOM-Sortieren und integriertes Paging.
-*   **Deep Linking (Routing mit Params):** Das System unterstützt Parameter im Routing (z.B. `/department/IT`). Beim Aufruf wird das Dashboard sofort automatisch auf die entsprechende Abteilung vorgefiltert.
-*   **Live-Suche & Filterung:** Echtzeit-Suche nach Namen sowie Filterung nach Abteilungen und Arbeitsstatus (Home Office / Vor Ort) direkt beim Tippen.
-*   **Vollständiges CRUD-Handling:** Mitarbeiter hinzufügen, bearbeiten (via barrierefreiem Modal-Dialog) und löschen über ein einheitliches Datenmodell.
-*   **JSON Datentransfer:** Globaler Import und Export der gesamten Mitarbeiterdatenbank als strukturierte JSON-Datei direkt im App-Header mit integrierter Datenvalidierung und Fehlertoleranz.
-*   **Stabiles Tabellen-Layout:** Keine visuellen Verschiebungen oder "Wackeln" bei langen Texten dank fixer Spalten-Layouts (`table-fixed`) und automatischer Textkürzung (`truncate`).
-*   **Persistenz-Layer:** Zustandssynchronisation über einen asynchronen Axios-API-Layer mit direkter `localStorage`-Spiegelung.
-*   **Wartemaske (Loading Overlay):** Eine eigenständige, animierte Komponente schützt vor ungeduldigen Mehrfachklicks (Double-Submits) während asynchroner Speicherprozesse.
-*   **Internationalisierung (i18n):** Vollständige, aus den Komponenten separierte Mehrsprachigkeit (Deutsch/Englisch) über getrennte JSON-Dateien.
-*   **Barrierefreiheit (a11y):** Optimiert für Screenreader durch semantisches HTML5, ARIA-Attribute (`aria-current`, `aria-busy`, `role="dialog"`) und Tastaturbedienbarkeit.
+A modern, dynamic, and accessible single-page application for internal employee management in medium-sized enterprises. This software completely replaces the outdated legacy system and was developed according to modern software standards using **React**, **TypeScript**, **Tailwind CSS (v4)** and **Axios**.
 
 ---
 
-## 📂 Ordnerstruktur (Project Architecture)
+## ✨ Features 
 
-Das Projekt folgt den modernen Entwicklungs-Richtlinien (*Best Practices*) für modulare React- und TypeScript-Anwendungen:
+* **100% Type Safety:** Full coverage of all data structures with TypeScript to prevent runtime errors during data transfers.
+* **Clean Code Architecture (Custom Hook):** The entire filtering, sorting, and pagination logic has been completely extracted from the UI and isolated into a central, reusable custom React hook (`useEmployeeFilterAndSort.ts`).
+* **Dual Table Architecture (Switchable):** The dashboard offers real-time switching between two completely different table engines:
+    1. *Custom Table:* A tailored, lightweight React table with client-side sorting via JavaScript and a separate pagination component.
+    2. *DataTables.net Table:* Integration of the proven industry library via the official React wrapper for high-performance DOM sorting and integrated paging.
+* **Deep Linking (Routing with Params):** The system supports parameters in routing (e.g., `/department/IT`). Upon access, the dashboard automatically pre-filters for the corresponding department.
+* **Live Search & Filtering:** Real-time search by name as well as filtering by department and work status (Home Office / On-site) directly as you type.
+* **Full CRUD Handling:** Add, edit (via an accessible modal dialog), and delete employees using a unified data model.
+* **JSON Data Transfer:** Global import and export of the entire employee database as a structured JSON file directly in the app header, featuring integrated data validation and fault tolerance.
+* **Stable Table Layout:** No visual shifting or "wobbling" with long texts thanks to fixed column layouts (`table-fixed`) and automatic text truncation (`truncate`).
+* **Persistence Layer:** State synchronization via an asynchronous Axios API layer with direct `localStorage` mirroring.
+* **Loading Overlay:** A dedicated, animated component protects against impatient multiple clicks (double-submits) during asynchronous saving processes.
+* **Internationalization (i18n):** Complete multi-language support (German/English) separated from the components via dedicated JSON files.
+* **Accessibility (a11y):** Optimized for screen readers using semantic HTML5, ARIA attributes (`aria-current`, `aria-busy`, `role="dialog"`), and full keyboard navigation.
+
+
+---
+
+## 📂 Project Architecture (Folder Structure)
+
+The project follows modern development best practices for modular React and TypeScript applications:
 
 ```text
 src/
@@ -61,35 +62,35 @@ src/
 
 ---
 
-## 🛠️ Installation & Lokaler Start (Getting Started)
+## 🛠️ Installation & Local Setup (Getting Started)
 
-### Voraussetzungen
-Stelle sicher, dass **Node.js** auf deinem System installiert ist.
+### Prerequisites
+Make sure **Node.js** is installed on your system.
 
-### 1. Repository klonen & Ordner wechseln
+### 1. Clone the Repository & Change Directory
 ```bash
 git clone https://github.com
 cd employee-admins
 ```
 
-### 2. Abhängigkeiten installieren
+### 2. Install Dependencies
 ```bash
 npm install
 ```
 
-### 3. Entwicklungsserver starten
+### 3. Start the Development Server
 ```bash
 npm run dev
 ```
-Öffne anschließend [http://localhost:5173](http://localhost:5173) in deinem Browser.
+Then open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ---
 
-## 💻 Entwickler-Konsole & Debugging
+## 💻 Developer Console & Debugging
 
-Die Anwendung nutzt automatische Konsolen-Logs, um den Datenfluss transparent zu machen. Bei jeder Datenänderung (Import, Hinzufügen, Editieren, Löschen) wird der aktuelle Zustand formatiert als interaktive `console.table()` ausgegeben.
+The application utilizes automatic console logs to make data flow transparent. On every data change (import, add, edit, delete), the current state is output as an interactive, formatted `console.table()`.
 
-Um den aktuellen Speicherstand manuell im Browser abzufragen, öffne die Konsole (**F12**) und tippe ein:
+To manually query the current storage state in the browser, open the developer tools (**F12**) and type:
 ```javascript
 JSON.parse(localStorage.getItem('mock_employees'))
 ```
